@@ -1,3 +1,4 @@
+
 package com.ccit.service;
 
 import com.ccit.model.Letter;
@@ -18,10 +19,13 @@ public class LetterService {
 
     private final LetterRepository letterRepository;
     private final UserRepository userRepository;
+    private final ForbiddenWordFilter forbiddenWordFilter;
 
-    public LetterService(LetterRepository letterRepository, UserRepository userRepository) {
+    public LetterService(LetterRepository letterRepository, UserRepository userRepository,
+            ForbiddenWordFilter forbiddenWordFilter) {
         this.letterRepository = letterRepository;
         this.userRepository = userRepository;
+        this.forbiddenWordFilter = forbiddenWordFilter;
     }
 
     // Helper: Ambil object User yang sedang login dari token JWT
@@ -64,6 +68,8 @@ public class LetterService {
                 req.getUnlockDate() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Title, content, dan unlockDate wajib diisi");
         }
+
+        forbiddenWordFilter.check(req.getTitle(), req.getContent());
 
         User currentUser = getCurrentUser();
 
