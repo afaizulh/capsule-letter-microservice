@@ -19,10 +19,10 @@ public class LetterService {
 
     private final LetterRepository letterRepository;
     private final UserRepository userRepository;
-    private final ForbiddenWordFilter forbiddenWordFilter;
+    private final ForbiddenWordFilterService forbiddenWordFilter;
 
     public LetterService(LetterRepository letterRepository, UserRepository userRepository,
-            ForbiddenWordFilter forbiddenWordFilter) {
+            ForbiddenWordFilterService forbiddenWordFilter) {
         this.letterRepository = letterRepository;
         this.userRepository = userRepository;
         this.forbiddenWordFilter = forbiddenWordFilter;

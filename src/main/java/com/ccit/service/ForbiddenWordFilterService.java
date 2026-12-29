@@ -7,11 +7,11 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 
 @Component
-public class ForbiddenWordFilter {
+public class ForbiddenWordFilterService {
 
     private final ForbiddenWordRepository repository;
 
-    public ForbiddenWordFilter(ForbiddenWordRepository repository) {
+    public ForbiddenWordFilterService(ForbiddenWordRepository repository) {
         this.repository = repository;
     }
 
